@@ -21,19 +21,22 @@
    Change a colour or font here and it updates everywhere. */
 
 :root {
-  --bg: #0a0c1c;            /* page background */
-  --surface: #121530;       /* cards and panels */
-  --border: #262b55;        /* subtle outlines */
-  --text: #eceef8;          /* main text, 16.8:1 on --bg */
-  --muted: #9aa0bd;         /* secondary text, 7.5:1 on --bg */
-  --accent: #8ea0ff;        /* electric blue, for type accents and links */
-  --accent-warm: #ff5a3c;   /* sunset red, for buttons and glow */
-  --star-red: #ff2a3c;      /* star gradient: red */
-  --star-pink: #e0338f;     /* star gradient: pink */
-  --star-violet: #7a2cff;   /* star gradient: violet */
+  /* Every colour here is sampled from the grainy star gradient moodboard image */
+  --bg: #12060e;            /* plum-black, from the darkest corner of the image */
+  --surface: #1f0a19;       /* cards and panels */
+  --border: #3a1530;        /* subtle outlines */
+  --text: #fbeef6;          /* soft pink-white, 17.6:1 on --bg */
+  --muted: #c9a6bb;         /* dusty pink, 9.1:1 on --bg */
+  --accent: #ff7eb6;        /* pink, for type accents and links, 8.4:1 */
+  --accent-warm: #ff4f6a;   /* star red, for buttons (dark text on it is 6.2:1) */
+  --star-red: #e3243b;      /* star gradient: red */
+  --star-pink: #d42f7c;     /* star gradient: pink */
+  --star-violet: #7b2a9e;   /* star gradient: violet */
+  --haze: #f0dcf0;          /* pale lilac-white glow */
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Manrope", system-ui, sans-serif;
+  /* Outfit: a soft geometric sans that works well at light weights */
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --page-width: 1120px;
@@ -65,11 +68,11 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip; /* stops the blurred star from making the page scroll sideways */
 
-  /* Two soft glows: blue top left, sunset red lower right.
+  /* Two soft glows: violet top left, red lower right.
      They are fixed so they stay put while the page scrolls. */
   background-image:
-    radial-gradient(40rem 32rem at 0% 0%, rgba(50, 71, 255, 0.35), transparent 70%),
-    radial-gradient(36rem 30rem at 100% 60%, rgba(255, 64, 34, 0.22), transparent 70%);
+    radial-gradient(40rem 32rem at 0% 0%, rgba(123, 42, 158, 0.40), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 60%, rgba(227, 36, 59, 0.22), transparent 70%);
   background-attachment: fixed;
 }
 
@@ -81,7 +84,7 @@ body::after {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.18;
+  opacity: 0.24;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -106,7 +109,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 200;
   line-height: 1.05;
   margin: 0;
 }
@@ -181,7 +184,7 @@ section[id] {
   gap: 4px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(22, 26, 56, 0.85);
+  background: rgba(31, 10, 25, 0.85);
   border: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
@@ -229,7 +232,7 @@ section[id] {
   width: min(560px, 70vw);
   aspect-ratio: 1;
   transform: rotate(-14deg);
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff2a3c'/><stop offset='.55' stop-color='%23e0338f'/><stop offset='1' stop-color='%237a2cff'/></linearGradient></defs><polygon fill='url(%23g)' points='50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38'/></svg>") center / contain no-repeat;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3243b'/><stop offset='.55' stop-color='%23d42f7c'/><stop offset='1' stop-color='%237b2a9e'/></linearGradient></defs><polygon fill='url(%23g)' points='50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38'/></svg>") center / contain no-repeat;
   filter: blur(26px);
   opacity: 0.75;
 }
@@ -241,18 +244,19 @@ section[id] {
   z-index: -2;
   inset: -80px -10% 0 30%;
   background:
-    radial-gradient(18rem 14rem at 40% 85%, rgba(255, 214, 240, 0.22), transparent 70%),
-    radial-gradient(26rem 20rem at 70% 30%, rgba(122, 44, 255, 0.30), transparent 70%);
+    radial-gradient(18rem 14rem at 40% 85%, rgba(240, 220, 240, 0.25), transparent 70%),
+    radial-gradient(26rem 20rem at 70% 30%, rgba(123, 42, 158, 0.40), transparent 70%);
   filter: blur(20px);
 }
 
 .hero h1 {
   margin-top: 16px;
   font-size: clamp(3.5rem, 9vw, 7rem);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 
 .hero h1 em {
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -343,7 +347,7 @@ section[id] {
   margin: 0 10px;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(135deg, #1b2cff, #6f86ff 45%, var(--accent-warm));
+  background: linear-gradient(135deg, var(--star-violet), var(--star-pink) 50%, var(--star-red));
 }
 
 .project-art img {
@@ -353,9 +357,9 @@ section[id] {
 }
 
 /* Placeholder colours until each project has its own image */
-.project-art.is-blue   { background: linear-gradient(135deg, #1b2cff, #6f86ff 45%, var(--accent-warm)); }
-.project-art.is-violet { background: linear-gradient(160deg, #2b2f8a, #8d6bff 60%, #ff8a6b); }
-.project-art.is-red    { background: linear-gradient(200deg, #ff5a3c, #6a2b6f 55%, #1b2cff); }
+.project-art.is-blue   { background: radial-gradient(circle at 30% 80%, var(--haze), transparent 40%), linear-gradient(135deg, var(--star-violet), var(--star-pink) 50%, var(--star-red)); }
+.project-art.is-violet { background: linear-gradient(160deg, #3d0f35, var(--star-violet) 55%, var(--star-pink)); }
+.project-art.is-red    { background: linear-gradient(200deg, var(--star-red), #6a1240 55%, var(--bg)); }
 
 .card-bottom {
   display: flex;
@@ -394,6 +398,7 @@ section[id] {
 }
 
 .about h2 em {
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -478,8 +483,8 @@ section[id] {
 }
 
 .button-primary:hover {
-  background: #ff7559;
-  border-color: #ff7559;
+  background: #ff6b82;
+  border-color: #ff6b82;
 }
 
 .site-footer {
@@ -532,6 +537,10 @@ section[id] {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
+
+.image-series figure {
+  margin: 0;
 }
 
 .image-series img {
