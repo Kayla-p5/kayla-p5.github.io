@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c1c;--text:#eceef8;--muted:#9aa0bd;--accent:#8ea0ff;--warm:#ff5a3c;--card:#121530}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:300 17px/1.6 Manrope;width:1280px;position:relative;overflow:hidden}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);z-index:0}
+header{position:relative;z-index:2;text-align:center;padding:70px 0 10px}
+h1{font:400 96px/1 "Instrument Serif"}h1 em{color:var(--accent)}
+.tag{color:var(--muted);margin-top:14px;font-size:19px}
+.mono{font:12px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.deck{position:relative;z-index:2;width:560px;margin:50px auto 0;height:560px}
+.c{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px;overflow:hidden}
+.c1{top:0;width:400px;height:80px;background:#2b2f6b}
+.c2{top:40px;width:450px;height:80px;background:linear-gradient(90deg,#3a2a55,#55304a)}
+.c3{top:90px;width:500px;height:90px;background:#1d2a8f}
+.c4{top:150px;width:560px;height:340px;background:linear-gradient(135deg,#1b2cff,#6f86ff 45%,#ff5a3c 100%)}
+.meta{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;display:flex;justify-content:space-between;align-items:end;background:linear-gradient(transparent,rgba(10,12,28,.85))}
+.meta h3{font:400 30px "Instrument Serif"}
+.pill{position:relative;z-index:2;display:flex;gap:6px;width:max-content;margin:0 auto;padding:6px;border-radius:999px;background:#161a38;border:1px solid #262b55}
+.pill span{padding:7px 16px;border-radius:999px;font:13px "JetBrains Mono"}
+.pill .on{background:var(--text);color:var(--bg)}
+.note{position:relative;z-index:2;text-align:center;margin:26px 0 40px}
+</style></head><body>
+<div class="glow" style="width:600px;height:500px;left:-200px;top:-200px;background:#3247ff;opacity:.45"></div>
+<div class="glow" style="width:520px;height:420px;right:-120px;top:420px;background:#ff4022;opacity:.35"></div>
+<header><p class="mono">UX/UI · Front-end · Visual communication</p><h1 style="margin-top:14px">Kayla <em>Purcell</em></h1>
+<p class="tag">I make complex systems feel clear and easy to use.</p></header>
+<div class="deck">
+ <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div>
+ <div class="c c4"><div class="meta"><div><h3>Sigma Geochem</h3><p class="mono">UX/UI Lead · OreFox AI capstone</p></div><p class="mono">Year</p></div></div>
+</div>
+<nav class="pill"><span class="on">All</span><span>UX/UI</span><span>Visual</span><span>About</span><span>Contact</span></nav>
+<p class="note mono">Stacked project cards · front card is the featured project · pill nav filters the work</p>
+</body></html>
