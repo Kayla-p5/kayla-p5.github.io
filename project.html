@@ -3,98 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory, Interrupted: Kayla Purcell</title>
 
-  <title>Image Series — Kayla Purcell</title>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Brawler:wght@400;700&family=Jacques+Francois&display=swap"
-    rel="stylesheet"
-  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-<body class="project-page">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="project-header">
-    <a class="project-logo" href="index.html">Kayla Purcell</a>
-
-    <a class="back-link" href="index.html#work">
-      ← Back to work
-    </a>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Kayla Purcell</a>
+    <a class="label" href="index.html#work">← Back to work</a>
   </header>
 
-  <main>
+  <nav class="pill-nav" aria-label="Primary">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main id="main">
 
     <!-- Project introduction -->
-    <section class="project-intro">
-      <p class="project-label">Photography · Image Series</p>
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="label">Photography · Image series</p>
+      <h1 id="project-title">Memory, Interrupted</h1>
 
-      <h1>Memory, Interrupted</h1>
-
+      <dl class="project-facts">
+        <div>
+          <dt>My role</dt>
+          <dd>Photographer</dd>
+        </div>
+        <div>
+          <dt>Context</dt>
+          <dd>STRUNG OUT group exhibition, KKB385, QUT</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd>Four-image series</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Four-image series -->
-    <section class="image-series" aria-label="Project image series">
-
-      <figure class="series-image">
-        <img
-          src="assets/images/carousel-1.jpg"
-          alt="Childhood image distorted with squares of early 2000s patterns"
-        >
+    <section class="image-series" aria-label="The four images in the series">
+      <figure>
+        <img src="assets/images/carousel-1.jpg" alt="Childhood image distorted with squares of early 2000s patterns">
       </figure>
-
-      <figure class="series-image">
-        <img
-          src="assets/images/carousel-2.jpg"
-          alt="Childhood image distorted with squares of early 2000s patterns"
-        >
+      <figure>
+        <img src="assets/images/carousel-2.jpg" alt="Childhood image distorted with squares of early 2000s patterns">
       </figure>
-
-      <figure class="series-image">
-        <img
-          src="assets/images/carousel-3.jpg"
-          alt="Distorted image of a girl doing her makeup in the mirror"
-        >
+      <figure>
+        <img src="assets/images/carousel-3.jpg" alt="Distorted image of a girl doing her makeup in the mirror" loading="lazy">
       </figure>
-
-      <figure class="series-image">
-        <img
-          src="assets/images/carousel-4.jpg"
-          alt="Distorted image of a table with happy birthday ballons behind it"
-        >
+      <figure>
+        <img src="assets/images/carousel-4.jpg" alt="Distorted image of a table with happy birthday balloons behind it" loading="lazy">
       </figure>
-
     </section>
 
     <!-- Artist statement -->
-    <section class="artist-statement">
-      <p class="statement-label">Artist statement</p>
+    <section class="statement" aria-labelledby="statement-title">
+      <div>
+        <p class="label">Artist statement</p>
+        <h2 id="statement-title">About the series</h2>
+      </div>
 
-      <div class="statement-content">
-        <h2>About the series</h2>
-
-        <div class="statement-text">
-          <p>
-            Photographs are often treated as proof that a moment happened, but they 
-            cannot show everything we felt or understood at the time. As I Remember It 
-            explores this concept to show how or memories can change and distort with age or 
-            circumstances. 
-          </p>
-
-          <p>
-            In the childhood images, early 2000s patterns cover faces and interrupt familiar scenes. The patterns recall the nostalgic visuals of my childhood, but they also conceal parts of it. They suggest how a memory can remain vivid in its colours or atmosphere while the people and details become harder to place. In the images representing adolescent years, glitches and colour shifts pull the photograph apart. These disruptions reflect how growing older and becoming more self-conscious can change the feelings associated with a memory.  
-          </p>
-        </div>
+      <div>
+        <p>
+          Photographs are often treated as proof that a moment happened, but they
+          cannot show everything we felt or understood at the time. Memory, Interrupted
+          explores this idea to show how our memories can change and distort with age
+          or circumstances.
+        </p>
+        <p>
+          In the childhood images, early 2000s patterns cover faces and interrupt familiar
+          scenes. The patterns recall the nostalgic visuals of my childhood, but they also
+          conceal parts of it. They suggest how a memory can remain vivid in its colours or
+          atmosphere while the people and details become harder to place. In the images
+          representing adolescent years, glitches and colour shifts pull the photograph
+          apart. These disruptions reflect how growing older and becoming more
+          self-conscious can change the feelings associated with a memory.
+        </p>
       </div>
     </section>
 
   </main>
 
-  <footer class="project-footer">
+  <footer class="site-footer">
     <span>Kayla Purcell © 2026</span>
-    <a href="#">Back to top ↑</a>
+    <a href="#main">Back to top ↑</a>
   </footer>
-
 </body>
 </html>
