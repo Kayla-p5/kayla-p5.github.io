@@ -186,23 +186,10 @@ section[id] {
 }
 
 .site-name {
-  display: block;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--name-colour);
   text-decoration: none;
-}
-
-/* Halftone version of the name in the top left corner */
-.halftone-logo {
-  display: block;
-  width: 180px;
-  height: auto;
-}
-
-/* Plain-text name, only shown on phones (see section 9) */
-.site-name-text {
-  display: none;
-  font-size: 0.95rem;
-  color: var(--text);
 }
 
 /* The pill sits fixed at the bottom of the screen on every page */
@@ -680,13 +667,8 @@ section[id] {
   }
 
   /* On phones the dots would be too small, so show the plain text name */
-  .halftone-name,
-  .halftone-logo {
+  .halftone-name {
     display: none;
-  }
-
-  .site-name-text {
-    display: inline;
   }
 
   .hero-name .name-text {

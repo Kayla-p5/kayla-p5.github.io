@@ -3,7 +3,7 @@
 # in this folder. Run: python3 make-halftone-name.py
 # It writes two files:
 #   halftone-name.svg  the big name in the intro
-#   halftone-logo.svg  the small name in the top left corner
+
 # Paste each one into the HTML where the old <svg class="..."> is.
 # Dots use fill="currentColor", so their colour comes from CSS (--name-colour).
 #
@@ -50,5 +50,5 @@ def halftone(text, size, step, blur, weight, css_class):
 
 
 open("halftone-name.svg", "w").write(halftone("Kayla Purcell", 144, 5, 4, "Bold", "halftone-name"))
-open("halftone-logo.svg", "w").write(halftone("Kayla Purcell", 44, 3, 1.6, "Bold", "halftone-logo"))
+
 print("done")
