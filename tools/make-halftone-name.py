@@ -40,7 +40,8 @@ def halftone(text, size, step, blur, weight, css_class):
             amount = px[x, y] / 255
             if amount < 0.08:
                 continue
-            r = min(step * 0.5, step * 0.62 * math.sqrt(amount))
+            # amount ** 1.4 makes dots shrink faster towards the edges
+            r = min(step * 0.5, step * 0.66 * amount ** 1.4)
             if r >= step * 0.08:
                 circles.append(f'<circle cx="{x}" cy="{y}" r="{r:.1f}"/>')
 
@@ -48,6 +49,6 @@ def halftone(text, size, step, blur, weight, css_class):
             f'<g fill="currentColor">{"".join(circles)}</g></svg>')
 
 
-open("halftone-name.svg", "w").write(halftone("Kayla Purcell", 144, 5, 2.6, "Bold", "halftone-name"))
-open("halftone-logo.svg", "w").write(halftone("Kayla Purcell", 44, 3, 1.2, "Bold", "halftone-logo"))
+open("halftone-name.svg", "w").write(halftone("Kayla Purcell", 144, 5, 4, "Bold", "halftone-name"))
+open("halftone-logo.svg", "w").write(halftone("Kayla Purcell", 44, 3, 1.6, "Bold", "halftone-logo"))
 print("done")
