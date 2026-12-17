@@ -159,16 +159,17 @@ section[id] {
 
 /* Star cursor (mouse and trackpad only).
    The number pairs are the hotspot: the exact point that clicks.
-   Links and buttons get a brighter, tilted star so it's clear they can be clicked.
+   It's a normal arrow (tip in the top left) in the star gradient, with a small star.
+   On links and buttons the star grows and turns pink, so it's clear they can be clicked.
    "auto" and "pointer" are fallbacks if the image can't load. */
 @media (pointer: fine) {
   html {
-    cursor: url("../images/cursor-star.svg") 14 14, auto;
+    cursor: url("../images/cursor-star.svg") 3 2, auto;
   }
 
   a,
   button {
-    cursor: url("../images/cursor-star-link.svg") 16 16, pointer;
+    cursor: url("../images/cursor-star-link.svg") 3 2, pointer;
   }
 }
 
