@@ -9,7 +9,7 @@
   <!-- Fonts: Outfit (headings and body), JetBrains Mono (labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Outfit:wght@200;300;400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/script.js" defer></script>
@@ -17,6 +17,25 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Halftone filter for the name in the intro (used by .halftone in style.css).
+       How it works: blur the letters, add a grid of soft dots, then sharpen
+       the result so each dot is big inside the letters and shrinks at the edges. -->
+  <svg class="visually-hidden" aria-hidden="true" focusable="false">
+    <filter id="halftone" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="soft"/>
+      <feImage width="7" height="7" result="dot"
+        href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3CradialGradient id='d'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='1'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='3.5' cy='3.5' r='3.5' fill='url(%23d)'/%3E%3C/svg%3E"/>
+      <feTile in="dot" result="dots"/>
+      <feComposite in="soft" in2="dots" operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.95" result="sum"/>
+      <feComponentTransfer in="sum" result="mask">
+        <feFuncA type="linear" slope="24" intercept="0"/>
+      </feComponentTransfer>
+      <feMorphology in="SourceGraphic" operator="dilate" radius="3" result="colour"/>
+      <feComposite in="colour" in2="mask" operator="in"/>
+    </filter>
+  </svg>
+
 
   <header class="site-header">
     <a class="site-name" href="index.html">Kayla Purcell</a>
@@ -34,7 +53,7 @@
     <!-- Intro -->
     <section class="hero" aria-labelledby="hero-title">
       <p class="label">UX/UI · Front-end · Visual communication</p>
-      <h1 id="hero-title">Kayla <em>Purcell</em></h1>
+      <h1 id="hero-title" class="halftone">Kayla <em>Purcell</em></h1>
       <p class="hero-intro">
         I design and build interfaces that make complex information clear and easy to use.
       </p>

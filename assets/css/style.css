@@ -251,8 +251,16 @@ section[id] {
 
 .hero h1 {
   margin-top: 16px;
-  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-size: clamp(3.5rem, 10vw, 9rem);
   letter-spacing: -0.03em;
+}
+
+/* Halftone dots on the name. The letters stay real text, so screen readers
+   and search engines still read "Kayla Purcell". The effect needs a bold
+   weight, because thin strokes are too narrow to hold the dots. */
+.halftone {
+  font-weight: 700;
+  filter: url(#halftone);
 }
 
 .hero h1 em {
@@ -590,6 +598,12 @@ section[id] {
   .project-stack > li:not(:first-child):hover,
   .project-stack > li:not(:first-child):focus-within {
     transform: none;
+  }
+
+  /* The dots don't scale down, so on phones the name is plain text */
+  .halftone {
+    filter: none;
+    font-weight: 300;
   }
 
   .about,
