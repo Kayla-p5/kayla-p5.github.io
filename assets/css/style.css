@@ -447,56 +447,45 @@ section[id] {
 }
 
 /* Portrait on a grainy star.
-   The frame holds three layers, back to front:
-   1. a soft star (::before), the same shape as the one in the intro, but less blurred
-   2. the cut-out portrait
-   3. film grain over everything (::after), which ties the photo into the star */
+   No frame: the star glows straight out of the page background and the
+   cut-out photo sits in front of it. The bottom of the photo fades out
+   so there is no hard edge where it ends. */
 .about-photo {
   position: relative;
   isolation: isolate;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   margin-left: auto;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(60% 40% at 50% 100%, rgba(240, 220, 240, 0.35), transparent 70%),
-    linear-gradient(160deg, #2a0b24, var(--bg));
+  aspect-ratio: 3 / 4;
 }
 
+/* The star: bigger than the photo area and heavily blurred,
+   so its edges melt into the background */
 .about-photo::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: -6%;
-  left: -18%;
-  width: 136%;
+  top: -14%;
+  left: -30%;
+  width: 160%;
   aspect-ratio: 1;
   transform: rotate(-12deg);
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3243b'/><stop offset='.55' stop-color='%23d42f7c'/><stop offset='1' stop-color='%237b2a9e'/></linearGradient></defs><polygon fill='url(%23g)' points='50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38'/></svg>") center / contain no-repeat;
-  filter: blur(14px);
-}
-
-.about-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  filter: blur(34px);
+  opacity: 0.9;
 }
 
 .about-portrait {
   position: absolute;
-  bottom: 0;
+  top: 2%;
   left: 50%;
-  width: 108%; /* a little wider than the frame so the shoulders run off the edges */
+  width: 112%;
   max-width: none;
   transform: translateX(-50%);
-  /* a pink rim of light around the cut-out, like the glow in the star image */
-  filter: drop-shadow(0 0 24px rgba(255, 126, 182, 0.45));
+  /* fade out the bottom of the photo, around the waist, so it ends softly
+     inside the photo area instead of spilling into the next section */
+  -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent 64%);
+  mask-image: linear-gradient(to bottom, #000 48%, transparent 64%);
 }
 
 
