@@ -152,8 +152,9 @@ h3 {
   top: 16px;
 }
 
+/* Leaves room for the fixed nav when a link jumps to a section */
 section[id] {
-  scroll-margin-top: 40px;
+  scroll-margin-top: 90px;
 }
 
 
@@ -192,11 +193,12 @@ section[id] {
   text-decoration: none;
 }
 
-/* The pill sits fixed at the bottom of the screen on every page */
+/* The pill sits fixed at the top centre of the screen on every page,
+   level with your name, and stays there while you scroll */
 .pill-nav {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  top: 20px;
   z-index: 50;
   transform: translateX(-50%);
 
@@ -204,7 +206,7 @@ section[id] {
   gap: 4px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(31, 10, 25, 0.85);
+  background: rgba(31, 10, 25, 0.95);
   border: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
@@ -515,7 +517,7 @@ section[id] {
 .contact {
   width: min(100% - 48px, var(--page-width));
   margin: 0 auto;
-  padding: 80px 0 140px;
+  padding: 80px 0;
   border-top: 1px solid var(--border);
   text-align: center;
 }
@@ -564,7 +566,7 @@ section[id] {
 .site-footer {
   width: min(100% - 48px, var(--page-width));
   margin: 0 auto;
-  padding: 24px 0 100px;
+  padding: 24px 0 40px;
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--border);
@@ -646,6 +648,11 @@ section[id] {
 /* 9. Small screens -------------------------------------------- */
 
 @media (max-width: 760px) {
+  /* The nav takes the top centre, so the name moves just below it */
+  .site-header {
+    padding-top: 80px;
+  }
+
   /* Stop stacking: show the cards as a simple list */
   .project-stack {
     flex-direction: column;
