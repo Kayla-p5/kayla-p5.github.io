@@ -249,11 +249,12 @@ section[id] {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 90px;
-  left: 74%;
-  width: min(520px, 60vw);
-  aspect-ratio: 1;
-  transform: rotate(-14deg);
+  /* size, position and angle match Kayla's edit in Enhance (Mac screen) */
+  top: -230px;
+  left: 545px;
+  width: 689px;
+  height: 769px;
+  transform: rotate(-58deg);
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3243b'/><stop offset='.55' stop-color='%23d42f7c'/><stop offset='1' stop-color='%237b2a9e'/></linearGradient></defs><polygon fill='url(%23g)' points='50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38'/></svg>") center / contain no-repeat;
   filter: blur(26px);
   opacity: 0.75;
@@ -648,6 +649,15 @@ section[id] {
 /* 9. Small screens -------------------------------------------- */
 
 @media (max-width: 760px) {
+  /* Smaller star on phones */
+  .hero::before {
+    top: -40px;
+    left: 50%;
+    width: 80vw;
+    height: 80vw;
+    transform: rotate(-14deg);
+  }
+
   /* The nav takes the top centre, so the name moves just below it */
   .site-header {
     padding-top: 80px;
