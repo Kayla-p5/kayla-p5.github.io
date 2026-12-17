@@ -33,6 +33,7 @@
   --star-pink: #d42f7c;     /* star gradient: pink */
   --star-violet: #7b2a9e;   /* star gradient: violet */
   --haze: #f0dcf0;          /* pale lilac-white glow */
+  --name-colour: #c2478f;   /* berry pink for the halftone name, 4.3:1 on --bg */
 
   /* Outfit: a soft geometric sans that works well at light weights */
   --font-display: "Outfit", system-ui, sans-serif;
@@ -156,6 +157,22 @@ section[id] {
 }
 
 
+/* Star cursor (mouse and trackpad only).
+   The number pairs are the hotspot: the exact point that clicks.
+   Links and buttons get a brighter, tilted star so it's clear they can be clicked.
+   "auto" and "pointer" are fallbacks if the image can't load. */
+@media (pointer: fine) {
+  html {
+    cursor: url("../images/cursor-star.svg") 14 14, auto;
+  }
+
+  a,
+  button {
+    cursor: url("../images/cursor-star-link.svg") 16 16, pointer;
+  }
+}
+
+
 /* 3. Site header and pill navigation -------------------------- */
 
 .site-header {
@@ -168,8 +185,23 @@ section[id] {
 }
 
 .site-name {
-  font-size: 0.95rem;
+  display: block;
+  color: var(--name-colour);
   text-decoration: none;
+}
+
+/* Halftone version of the name in the top left corner */
+.halftone-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+}
+
+/* Plain-text name, only shown on phones (see section 9) */
+.site-name-text {
+  display: none;
+  font-size: 0.95rem;
+  color: var(--text);
 }
 
 /* The pill sits fixed at the bottom of the screen on every page */
@@ -227,9 +259,9 @@ section[id] {
   content: "";
   position: absolute;
   z-index: -1;
-  top: -40px;
-  left: 58%;
-  width: min(560px, 70vw);
+  top: 90px;
+  left: 74%;
+  width: min(520px, 60vw);
   aspect-ratio: 1;
   transform: rotate(-14deg);
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3243b'/><stop offset='.55' stop-color='%23d42f7c'/><stop offset='1' stop-color='%237b2a9e'/></linearGradient></defs><polygon fill='url(%23g)' points='50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38'/></svg>") center / contain no-repeat;
@@ -261,6 +293,7 @@ section[id] {
    for screen readers (see .name-text). */
 .halftone-name {
   display: block;
+  color: var(--name-colour);
   width: min(100%, 60rem);
   height: auto;
   margin: 0 auto;
@@ -277,7 +310,7 @@ section[id] {
 
 .hero h1 em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--name-colour);
 }
 
 .hero-intro {
@@ -646,8 +679,13 @@ section[id] {
   }
 
   /* On phones the dots would be too small, so show the plain text name */
-  .halftone-name {
+  .halftone-name,
+  .halftone-logo {
     display: none;
+  }
+
+  .site-name-text {
+    display: inline;
   }
 
   .hero-name .name-text {
