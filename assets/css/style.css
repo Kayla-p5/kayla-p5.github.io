@@ -33,7 +33,7 @@
   --star-pink: #d42f7c;     /* star gradient: pink */
   --star-violet: #7b2a9e;   /* star gradient: violet */
   --haze: #f0dcf0;          /* pale lilac-white glow */
-  --name-colour: #c2478f;   /* berry pink for the halftone name, 4.3:1 on --bg */
+  --name-colour: #e879b4;   /* light pink for both names, 7.4:1 on --bg */
 
   /* Outfit: a soft geometric sans that works well at light weights */
   --font-display: "Outfit", system-ui, sans-serif;
