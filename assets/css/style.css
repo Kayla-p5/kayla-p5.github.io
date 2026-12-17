@@ -1,849 +1,620 @@
-body {
-  margin: 0;
-  background-color: #550f1f;
-  color: #f6f6f3;
-  font-family: "Brawler", Georgia, serif;
-  -webkit-font-smoothing: antialiased;
+/* =========================================================
+   Kayla Purcell portfolio
+   Palette: electric blue + sunset red on a dark background
+   Layout inspired by stacked-card portfolios
+
+   How this file is organised:
+   1. Variables (colours, fonts, spacing)
+   2. Base styles
+   3. Site header and pill navigation
+   4. Intro (hero)
+   5. Project stack (the cards)
+   6. About
+   7. Contact and footer
+   8. Project page
+   9. Small screens
+   10. Reduced motion
+   ========================================================= */
+
+
+/* 1. Variables ------------------------------------------------
+   Change a colour or font here and it updates everywhere. */
+
+:root {
+  --bg: #0a0c1c;            /* page background */
+  --surface: #121530;       /* cards and panels */
+  --border: #262b55;        /* subtle outlines */
+  --text: #eceef8;          /* main text, 16.8:1 on --bg */
+  --muted: #9aa0bd;         /* secondary text, 7.5:1 on --bg */
+  --accent: #8ea0ff;        /* electric blue, for type accents and links */
+  --accent-warm: #ff5a3c;   /* sunset red, for buttons and glow */
+  --star-red: #ff2a3c;      /* star gradient: red */
+  --star-pink: #e0338f;     /* star gradient: pink */
+  --star-violet: #7a2cff;   /* star gradient: violet */
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --page-width: 1120px;
+  --radius: 16px;
+}
+
+
+/* 2. Base styles ---------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip; /* stops the blurred star from making the page scroll sideways */
 }
 
-section[id],
-div[id] {
-  scroll-margin-top: 110px;
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* stops the blurred star from making the page scroll sideways */
+
+  /* Two soft glows: blue top left, sunset red lower right.
+     They are fixed so they stay put while the page scrolls. */
+  background-image:
+    radial-gradient(40rem 32rem at 0% 0%, rgba(50, 71, 255, 0.35), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 60%, rgba(255, 64, 34, 0.22), transparent 70%);
+  background-attachment: fixed;
 }
-/* Hero section */
+
+/* Film grain over the whole page. The noise is drawn by a tiny SVG,
+   so there is no large image file to download. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* A clear outline for anyone navigating with the keyboard */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+}
+
+/* Small uppercase labels in a monospace font */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* "Skip to content" link: appears only when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+section[id] {
+  scroll-margin-top: 40px;
+}
+
+
+/* 3. Site header and pill navigation -------------------------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.site-name {
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+/* The pill sits fixed at the bottom of the screen on every page */
+.pill-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 50;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(22, 26, 56, 0.85);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.pill-nav a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pill-nav a:hover {
+  background: rgba(236, 238, 248, 0.1);
+}
+
+/* The section you are currently looking at (set by script.js) */
+.pill-nav a[aria-current="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+
+/* 4. Intro (hero) --------------------------------------------- */
 
 .hero {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-
-  min-height: min(78svh, 760px);
-
-  display: grid;
-  place-items: center;
-
-  padding: 120px 24px 110px;
-  box-sizing: border-box;
-
-  background-color: #550f1f;
-  overflow: hidden;
+  position: relative;
+  isolation: isolate; /* keeps the star behind the text but inside the hero */
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 72px 0 56px;
+  text-align: center;
 }
 
-/* Paper texture overlay */
+/* Soft, grainy star behind the intro.
+   The star is a small SVG shape (red to magenta), blurred with a CSS filter
+   so it glows instead of having sharp edges. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -40px;
+  left: 58%;
+  width: min(560px, 70vw);
+  aspect-ratio: 1;
+  transform: rotate(-14deg);
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff2a3c'/><stop offset='.55' stop-color='%23e0338f'/><stop offset='1' stop-color='%237a2cff'/></linearGradient></defs><polygon fill='url(%23g)' points='50,4 61,38 97,38 68,59 79,94 50,73 21,94 32,59 3,38 39,38'/></svg>") center / contain no-repeat;
+  filter: blur(26px);
+  opacity: 0.75;
+}
 
+/* A pale pink and violet haze under the star, like the light in a long exposure */
 .hero::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 1;
-
-  background: url("../images/paper-texture.jpg") center / cover;
-  mix-blend-mode: multiply;
-  opacity: 1;
-
-  pointer-events: none;
-  filter: grayscale(1) brightness(1.05);
+  z-index: -2;
+  inset: -80px -10% 0 30%;
+  background:
+    radial-gradient(18rem 14rem at 40% 85%, rgba(255, 214, 240, 0.22), transparent 70%),
+    radial-gradient(26rem 20rem at 70% 30%, rgba(122, 44, 255, 0.30), transparent 70%);
+  filter: blur(20px);
 }
 
-/* Holds all hero content above the texture */
-
-.hero-inner {
-  position: relative;
-  z-index: 2;
-
-  width: min(100%, 1000px);
-  text-align: center;
+.hero h1 {
+  margin-top: 16px;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  letter-spacing: -0.01em;
 }
 
-/* Embossed name effect */
+.hero h1 em {
+  color: var(--accent);
+}
 
-.hero-title {
-  position: relative;
+.hero-intro {
+  max-width: 34rem;
+  margin: 20px auto 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  color: var(--muted);
+}
 
-  width: min(100%, 940px);
-  height: clamp(250px, 30vw, 350px);
 
+/* 5. Project stack -------------------------------------------------
+   The cards are a normal list in the HTML, so screen readers and
+   keyboards go through them in order: Sigma Geochem first.
+   On wider screens, CSS stacks them so the first card sits at the
+   front and the others peek out behind it. */
+
+.work {
+  width: min(100% - 48px, 760px);
   margin: 0 auto;
-
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: clamp(5.2rem, 11vw, 10rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  text-align: left;
-
-  /* Your existing embossed effect */
-  color: #5c1324;
-
-  text-shadow:
-    -1px -1px 1px rgba(236, 197, 197, 0.8),
-     1px  2px 1px rgba(0, 0, 0, 0.15),
-     3px  4px 4px rgba(0, 0, 0, 0.15);
-
-  filter: blur(0.8px);
+  padding-bottom: 120px;
 }
 
-.hero-title span {
-  position: absolute;
-  display: block;
-  white-space: nowrap;
-}
-
-/* Kayla */
-
-.hero-title span:first-child {
-  top: 0;
-  left: 18%;
-  z-index: 2;
-}
-
-/* Purcell */
-
-.hero-title .hero-surname {
-  top: 32%;
-  left: 41%;
-  z-index: 1;
-
-  /* Replaces the old margin positioning */
-  margin-left: 0;
-}
-
-/* Introduction */
-
-.hero-footer {
-  max-width: 720px;
-  margin: 24px auto 0;
-  text-align: center;
-}
-
-.hero-footer p {
+.project-stack {
+  list-style: none;
   margin: 0;
-  font-size: clamp(1.16rem, 1.7vw, 1.48rem);
-  line-height: 1.55;
-}
+  padding: 0;
 
-/* Scroll-to-content link */
-
-.hero-scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-
-  margin-top: 42px;
-  padding-bottom: 6px;
-
-  border-bottom: 1px solid currentColor;
-
-  color: #f6f6f3;
-  font-size: 0.9rem;
-  text-decoration: none;
-
-  transition: gap 0.25s ease;
-}
-
-.hero-scroll:hover,
-.hero-scroll:focus-visible {
-  gap: 24px;
-}
-
-
-/* Navigation */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
   display: flex;
+  flex-direction: column-reverse; /* first card at the bottom (front) */
   align-items: center;
-  justify-content: space-between;
-  padding: 20px clamp(24px, 5vw, 80px);
-  transition: background-color 0.30s ease, box-shadow 0.25s ease;
 }
 
-.site-nav {
-  display: flex;
-  gap: 10px;
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: 0.94rem;
-  font-weight: 400;
-}
-
-.site-nav a {
-  padding: 13px 22px;
-  border-radius: 8px;
-  background-color: #5c1e2c;
-  color: #f6f6f3;
-  text-decoration: none;
-  transition: transform 0.30s ease, background-color 0.25s ease;
-  box-shadow: -4px 4px 9px rgba(24, 3, 9, 0.18);
-}
-
-/*nav button hover animation */
-.site-nav a:hover,
-.site-nav a:focus-visible {
-  transform: translateY(-3px);
-  background-color: #78364a;
-  box-shadow: -5px 7px 14px rgba(24, 3, 9, 0.22);
-}
-.site-nav a::after {
-  content: "";
-  position: absolute;
-  left: 15px;
-  right: 15px;
-  bottom: 6px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.28s;
-}
-
-.site-nav a:hover::after,
-.site-nav a:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Name as logo */
-.logo {
-  color: #f6f6f3;
-  text-decoration: none;
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: 1.5rem;
-  transition: color 0.40s ease;
-}
-
-/* Ajusting header when scrolling */
-.site-header.is-scrolled {
-  background-color: #f6f6f3;
-  box-shadow: 0 1px 14px rgba(35, 5, 13, 0.12);
-}
-
-.site-header.is-scrolled .logo {
-  color: #550f1f;
-}
-
-/* Page body */
-.page-surface {
-  min-height: 100vh;
-  padding: 80px 0 132px;
-  background-color: #f6f6f3;
-  color: #550f1f;
+.project-stack > li {
+  width: 100%;
   position: relative;
-  z-index: 1;
-  margin-top: -48px;
-  border-radius: 34px 34px 0 0;
-  box-shadow: 0 -18px 34px rgba(25, 3, 9, 0.08);
+  transition: transform 0.35s ease;
 }
 
-.work-placeholder {
-  max-width: 1510px;
-  margin-inline: auto;
+/* Each card further back is narrower and overlaps the one in front.
+   The overlap is the card height minus the 64px strip left showing. */
+.project-stack > li + li {
+  margin-bottom: calc(-1 * (var(--card-height) - 64px));
 }
 
-.work-placeholder h2 {
-  margin: 0;
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: clamp(2.3rem, 3.6vw, 3.8rem);
-  padding-inline: clamp(24px, 5vw, 78px);
-  font-weight: 400;
-}
+.project-stack { --card-height: 440px; }
 
-/* Project cards */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 32px;
-  margin-inline: clamp(24px, 5vw, 78px);
+.project-stack > li:nth-child(1) { z-index: 4; }
+.project-stack > li:nth-child(2) { z-index: 3; width: 94%; }
+.project-stack > li:nth-child(3) { z-index: 2; width: 88%; }
+.project-stack > li:nth-child(4) { z-index: 1; width: 82%; }
+
+/* Lift a back card on hover or keyboard focus so you can see it */
+.project-stack > li:not(:first-child):hover,
+.project-stack > li:not(:first-child):focus-within {
+  transform: translateY(-48px);
 }
 
 .project-card {
-  padding: 16px;
-  border: 1px solid #d9d0d1;
-  border-radius: 18px;
-  background-color: #fbfbf8;
-  box-shadow: 0 10px 30px rgba(67, 12, 27, 0.05);
-}
-/* Placeholder for project images */
-.project-art {
-  aspect-ratio: 16 / 10;
-  border-radius: 11px;
-  background-color: #550f1f;
-}
-  .project-card:nth-child(2) .project-art {
-  background-color: #e8d9dc;
-  }
-
-  .project-card:nth-child(3) .project-art {
-  background-color: #d8c4c9;
-  }
-
-  .project-card:nth-child(4) .project-art {
-  background-color: #ebe4df;
-  }
-
-/* Project subtitles */
-.project-type {
-  margin: 24px 8px 0;
-  color: #69434b;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.project-card h3 {
-  margin: 8px 8px 6px;
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: clamp(1.85rem, 2.6vw, 3rem);
-  font-weight: 400;
-}
-
-/* fade in animation for projects */
-.project-card.reveal-ready {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.project-card.reveal-ready.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* About me section */
-.about {
-  position: relative;
-  z-index: 2;
-  padding: 110px clamp(24px, 5vw, 78px);
-  background-color: #550f1f;
-  color: #f6f6f3;
-}
-
-.about-copy h2 {
-  margin: 0 0 32px;
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: clamp(4.2rem, 6.4vw, 6.8rem);
-  font-weight: 400;
-  line-height: 1.1;
-  font-size: clamp(1.8rem, 5.4vw, 5.8rem);
-  white-space: nowrap;
-}
-/* For about me paragrpahs */
-.about-copy > p {
-  margin: 0;
-  max-width: 670px;
-  font-size: clamp(1.08rem, 1.4vw, 1.35rem);
-  line-height: 1.6;
-}
-.about-copy > p + p {
-  margin-top: 18px;
-}
-
-.about-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
-  gap: clamp(40px, 7vw, 110px);
-  align-items: center;
-  max-width: 1354px;
-  margin-inline: auto;
-}
-
-/* about photo animation and link to linked in */
-.about-photo {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  height: var(--card-height);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35);
+  text-decoration: none;
+}
 
-  min-height: 520px;
+/* Title strip at the top of every card, so the back cards
+   still show what they are */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 64px;
+  padding: 18px 22px 12px;
+}
+
+.card-top h3 {
+  font-size: 1.6rem;
+}
+
+.project-art {
+  flex: 1;
+  margin: 0 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b2cff, #6f86ff 45%, var(--accent-warm));
+}
+
+.project-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder colours until each project has its own image */
+.project-art.is-blue   { background: linear-gradient(135deg, #1b2cff, #6f86ff 45%, var(--accent-warm)); }
+.project-art.is-violet { background: linear-gradient(160deg, #2b2f8a, #8d6bff 60%, #ff8a6b); }
+.project-art.is-red    { background: linear-gradient(200deg, #ff5a3c, #6a2b6f 55%, #1b2cff); }
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px 16px;
+}
+
+.card-link {
+  color: var(--accent);
+}
+
+/* Placeholder cards are not links yet, so they look a little quieter */
+.project-card.is-placeholder .card-link {
+  color: var(--muted);
+}
+
+
+/* 6. About ---------------------------------------------------- */
+
+.about {
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.about h2 {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  margin: 14px 0 24px;
+}
+
+.about h2 em {
+  color: var(--accent);
+}
+
+.about p {
+  max-width: 36rem;
+}
+
+.experience {
+  list-style: none;
+  margin: 32px 0 0;
   padding: 0;
-
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  overflow: visible;
-
-  transition:
-    transform 0.35s cubic-bezier(.2, .8, .2, 1),
-    filter 0.35s ease;
+  border-top: 1px solid var(--border);
 }
 
-.about-photo:hover,
-.about-photo:focus-within {
-  transform: translateY(-8px) rotate(-1deg);
-  filter: drop-shadow(0 20px 20px rgba(26, 3, 9, 0.22));
+.experience li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Shows the entire portrait without cropping */
+.experience span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
 
 .about-portrait {
-  display: block;
   width: 100%;
-  height: clamp(380px, 42vw, 560px);
-
-  object-fit: contain;
-  object-position: center bottom;
-
-  background: transparent;
-  border-radius: 0;
+  max-width: 420px;
+  margin-left: auto;
+  /* The portrait is a cut-out PNG, so it sits straight on the background
+     with a soft line underneath to ground it */
+  border-bottom: 1px solid var(--border);
 }
 
-/* LinkedIn panel */
 
-.about-cta {
-  position: static;
+/* 7. Contact and footer --------------------------------------- */
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  width: 100%;
-  padding: 22px 24px;
-  box-sizing: border-box;
-
-  background-color: #f6f6f3;
-  border: 1px solid #d2bfc2;
-  border-radius: 14px;
-
-  color: #550f1f;
-  box-shadow: 0 12px 28px rgba(26, 3, 9, 0.16);
-}
-
-.about-cta span {
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: clamp(1.4rem, 2vw, 2rem);
-  line-height: 1.1;
-}
-
-/* Connect button */
-
-.about-cta-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 48px;
-  padding: 10px 18px;
-
-  border-radius: 9px;
-  background-color: #550f1f;
-  color: #f6f6f3;
-
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: 1rem;
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.about-cta-button:hover,
-.about-cta-button:focus-visible {
-  transform: translateY(-2px);
-  background-color: #78364a;
-  box-shadow: 0 5px 12px rgba(26, 3, 9, 0.2);
-}
-
-/* Contact and social media section */
 .contact {
-  max-width: 1354px;
-  margin: clamp(100px, 12vw, 190px) auto 0;
-  padding-top: 55px;
-  border-top: 1px solid rgba(246, 246, 243, 0.28);
-  flex-direction: column;
-  align-items: center;
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 80px 0 140px;
+  border-top: 1px solid var(--border);
   text-align: center;
 }
 
 .contact h2 {
-  margin: 0;
-  font-family: "Jacques Francois", Georgia, serif;
-  font-size: clamp(2.8rem, 4vw, 4.2rem);
-  font-weight: 400;
-  line-height: 1.08;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  margin: 14px 0 28px;
 }
 
-.contact p {
-  font-size: 1.25rem;
-}
-
-.social-list {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
+.contact-links {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 36px auto 0;
-}
-
-.social-list li {
-  width: 219px;
-  min-height: 64px;
-  border-radius: 10px;
-  background-color: #fbfbf8;
-  color: #550f1f;
-  font-size: 1rem;
-  justify-content: center;
-  text-align: center;
-  opacity: 0.72;
-}
-
-.social-list a {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  width: 100%;
-  min-height: 64px;
-  color: inherit;
-  text-align: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
   text-decoration: none;
-  padding: 12px 20px;
-  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* formating images for moving carousel */
-.showcase-viewport {
-  overflow: hidden;
+.button:hover {
+  border-color: var(--accent);
 }
 
-.showcase-track,
-.showcase-sequence {
+/* Main call to action in sunset red (dark text keeps 6.3:1 contrast) */
+.button-primary {
+  background: var(--accent-warm);
+  border-color: var(--accent-warm);
+  color: var(--bg);
+  font-weight: 400;
+}
+
+.button-primary:hover {
+  background: #ff7559;
+  border-color: #ff7559;
+}
+
+.site-footer {
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 24px 0 100px;
   display: flex;
-  width: max-content;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-.showcase-sequence {
-  gap: 18px;
-  padding-right: 18px;
+
+/* 8. Project page --------------------------------------------- */
+
+.project-intro {
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 56px 0 48px;
 }
 
-.showcase-card {
-  flex: none;
-  width: clamp(220px, 24vw, 350px);
+.project-intro h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin: 16px 0 24px;
+}
+
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
   margin: 0;
 }
 
-.showcase-card img {
-  display: block;
+.project-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.project-facts dd {
+  margin: 2px 0 0;
+}
+
+.image-series {
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.image-series img {
   width: 100%;
-  height: clamp(150px, 15vw, 205px);
+  height: 100%;
   object-fit: cover;
-  border-radius: 7px;
-  box-shadow: 0 4px 10px rgba(25, 3, 9, 0.08);
+  border-radius: 10px;
 }
 
-.showcase-track {
-  animation: showcase-scroll 35s linear infinite;
-  padding-bottom: 80px;
+.statement {
+  width: min(100% - 48px, var(--page-width));
+  margin: 0 auto;
+  padding: 80px 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
 }
 
-/* Scaling for smaller screens */
-@media (max-width: 700px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
+.statement h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-top: 12px;
 }
 
-@media (max-width: 800px) {
-  .about-inner {
-    grid-template-columns: 1fr;
-  }
+.statement p {
+  max-width: 40rem;
 }
 
-/* carousel */
-@keyframes showcase-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
-@media (max-width: 800px) {
-  .showcase-card {
-    width: 260px;
-  }
-}
+/* 9. Small screens -------------------------------------------- */
 
-@media (max-width: 560px) {
-  .showcase-card {
-    width: 220px;
-  }
-
-  .showcase-card img {
-    height: 160px;
-  }
-}
-
-/* controls if users have reduced motion on */
-@media (prefers-reduced-motion: reduce) {
-  .showcase-track {
-    animation: none;
-  }
-
-  .showcase-viewport {
-    overflow-x: auto;
-  }
-}
-
-@media (max-width: 560px) {
-  .about-photo {
-    min-height: auto;
-  }
-
-  .about-portrait {
-    height: 400px;
-  }
-
-  .about-cta {
-    align-items: flex-start;
+@media (max-width: 760px) {
+  /* Stop stacking: show the cards as a simple list */
+  .project-stack {
     flex-direction: column;
-  }
-}
-
-/* Custom Cursors */
-@media (pointer: fine) {
-  html, body {
-    cursor: url("../images/cursor-arrow.svg") 3 2, auto;
+    gap: 20px;
+    --card-height: 380px;
   }
 
-  a, button:not(:disabled) {
-    cursor: url("../images/cursor-hand.svg") 13 3, pointer;
+  .project-stack > li + li {
+    margin-bottom: 0;
   }
-}
 
-/* ========================================
-   Individual project page
-   ======================================== */
+  .project-stack > li:nth-child(n) {
+    width: 100%;
+  }
 
-   .project-page {
-    margin: 0;
-    background-color: #f6f6f3;
-    color: #550f1f;
+  .project-stack > li:not(:first-child):hover,
+  .project-stack > li:not(:first-child):focus-within {
+    transform: none;
   }
-  
-  /* Project navigation */
-  
-  .project-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 22px clamp(24px, 5vw, 78px);
-    background-color: #550f1f;
-    color: #f6f6f3;
-    box-shadow: 0 8px 20px rgba(25, 3, 9, 0.16);
+
+  .about,
+  .statement {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
-  
-  .project-logo,
-  .back-link {
-    color: inherit;
-    text-decoration: none;
+
+  .about-photo {
+    max-width: 360px;
   }
-  
-  .project-logo {
-    font-family: "Jacques Francois", Georgia, serif;
-    font-size: 1.25rem;
-  }
-  
-  .back-link {
-    position: relative;
-    padding: 10px 16px;
-    border-radius: 8px;
-    background-color: #5c1e2c;
-    font-family: "Jacques Francois", Georgia, serif;
-    box-shadow: -4px 4px 9px rgba(24, 3, 9, 0.18);
-    transition:
-      transform 0.25s ease,
-      background-color 0.25s ease;
-  }
-  
-  .back-link:hover,
-  .back-link:focus-visible {
-    transform: translateY(-2px);
-    background-color: #78364a;
-  }
-  
-  /* Project introduction */
-  
-  .project-intro {
-    max-width: 1354px;
-    margin-inline: auto;
-    padding: clamp(80px, 10vw, 150px) clamp(24px, 5vw, 78px)
-      clamp(70px, 8vw, 120px);
-  }
-  
-  .project-label,
-  .statement-label {
-    margin: 0 0 18px;
-    font-size: 0.82rem;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-  
-  .project-intro h1 {
-    max-width: 1000px;
-    margin: 0;
-    font-family: "Jacques Francois", Georgia, serif;
-    font-size: clamp(4rem, 10vw, 9rem);
-    font-weight: 400;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-  
-  .project-summary {
-    max-width: 680px;
-    margin: 38px 0 0;
-    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
-    line-height: 1.6;
-  }
-  
-  /* Image series */
-  
+
   .image-series {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    max-width: 1510px;
-    margin-inline: auto;
-    padding: 0 clamp(24px, 5vw, 78px)
-      clamp(100px, 11vw, 170px);
-  }
-  
-  .series-image {
-    margin: 0;
-  }
-  
-  .series-image img {
-    display: block;
-    width: 100%;
-    height: clamp(320px, 43vw, 660px);
-    border-radius: 8px;
-    object-fit: cover;
-    box-shadow: 0 8px 20px rgba(25, 3, 9, 0.1);
-  }
-  
-  .series-image figcaption {
-    margin-top: 10px;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-  }
-  
-  /* Artist statement */
-  
-  .artist-statement {
-    padding: clamp(90px, 10vw, 150px) clamp(24px, 5vw, 78px);
-    background-color: #550f1f;
-    color: #f6f6f3;
-  }
-  
-  .artist-statement > * {
-    max-width: 1354px;
-    margin-inline: auto;
-  }
-  
-  .statement-label {
-    margin-bottom: 32px;
-    color: #e7d5d8;
-  }
-  
-  .statement-content {
-    display: grid;
-    grid-template-columns: minmax(250px, 0.8fr) minmax(300px, 1.2fr);
-    gap: clamp(50px, 9vw, 150px);
-    align-items: start;
-  }
-  
-  .statement-content h2 {
-    margin: 0;
-    font-family: "Jacques Francois", Georgia, serif;
-    font-size: clamp(2.8rem, 5vw, 5.5rem);
-    font-weight: 400;
-    line-height: 1;
-  }
-  
-  .statement-text {
-    max-width: 680px;
-  }
-  
-  .statement-text p {
-    margin: 0;
-    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-    line-height: 1.7;
-  }
-  
-  .statement-text p + p {
-    margin-top: 24px;
-  }
-  
-  /* Footer */
-  
-  .project-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 28px clamp(24px, 5vw, 78px);
-    background-color: #550f1f;
-    color: #f6f6f3;
-    border-top: 1px solid rgba(246, 246, 243, 0.28);
-  }
-  
-  .project-footer a {
-    color: inherit;
-    text-underline-offset: 4px;
-  }
-  
-  /* Project-page responsive layout */
-  
-  @media (max-width: 800px) {
-    .image-series,
-    .statement-content {
-      grid-template-columns: 1fr;
-    }
-  
-    .statement-content {
-      gap: 35px;
-    }
-  
-    .series-image img {
-      height: auto;
-      aspect-ratio: 4 / 3;
-    }
-  }
-  
-  @media (max-width: 560px) {
-    .project-header,
-    .project-footer {
-      align-items: flex-start;
-    }
-  
-    .project-intro h1 {
-      font-size: clamp(3.5rem, 18vw, 5.5rem);
-    }
+    grid-template-columns: 1fr;
   }
 
-  .project-card {
-    display: block;
-    color: inherit;
-    text-decoration: none;
+  .card-top {
+    flex-direction: column;
+    gap: 4px;
   }
-  
-  .project-art {
-    overflow: hidden;
+}
+
+
+/* 10. Reduced motion ------------------------------------------
+   Respect people who have asked their device for less movement. */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  
-  .project-art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
+}

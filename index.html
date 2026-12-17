@@ -3,168 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kayla Purcell — Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Brawler:wght@400;700&family=Jacques+Francois&display=swap" rel="stylesheet">
+  <title>Kayla Purcell: UX/UI and front-end design</title>
+  <meta name="description" content="Portfolio of Kayla Purcell, a QUT graduate working across UX/UI design, front-end development and visual communication.">
+
+  <!-- Fonts: Instrument Serif (headings), Manrope (body), JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&family=Manrope:wght@300;400&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/script.js" defer></script>
 </head>
 
 <body>
-    <!-- Navigation-->
-  <header class="site-header">
-    <a class="logo" href="index.html">Kayla Purcell</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Connect</a>
-    </nav>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Kayla Purcell</a>
   </header>
 
-  <main>
-    <!--Title and personal overview-->
-    <section class="hero">
-        <div class="hero-inner">
-      
-          <h1 class="hero-title" aria-label="Kayla Purcell">
-            <span>Kayla</span>
-            <span class="hero-surname">Purcell</span>
-          </h1>
-      
-          <div class="hero-footer">
-            <p>
-              I design thoughtful digital experiences that make complex systems
-              feel clear, useful and human.
-            </p>
-          </div>
-      
-          <a class="hero-scroll" href="#showcase">
-            Explore my work
-            <span aria-hidden="true">↓</span>
-          </a>
-      
-        </div>
-      </section>
+  <!-- Pill navigation: fixed to the bottom of the screen (see style.css section 3) -->
+  <nav class="pill-nav" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    <div class="page-surface">
-        <!--Moving image carousel-->
-        <section class="showcase" id="showcase" aria-label="Design work images">
-            <div class="showcase-viewport">
-              <div class="showcase-track">
-                <div class="showcase-sequence">
-                  <figure class="showcase-card"><img src="assets/images/carousel-1.jpg" alt=""></figure>
-                  <figure class="showcase-card"><img src="assets/images/carousel-2.jpg" alt=""></figure>
-                  <figure class="showcase-card"><img src="assets/images/carousel-3.jpg" alt=""></figure>
-                  <figure class="showcase-card"><img src="assets/images/carousel-4.jpg" alt=""></figure>
-                </div>
-                <div class="showcase-sequence" aria-hidden="true">
-                  <figure class="showcase-card"><img src="assets/images/carousel-1.jpg" alt=""></figure>
-                  <figure class="showcase-card"><img src="assets/images/carousel-2.jpg" alt=""></figure>
-                  <figure class="showcase-card"><img src="assets/images/carousel-3.jpg" alt=""></figure>
-                  <figure class="showcase-card"><img src="assets/images/carousel-4.jpg" alt=""></figure>
-                </div>
-              </div>
-            </div>
-        </section>
+  <main id="main">
 
-        <section class="work-placeholder" id="work">
-          <h2>Featured Works</h2>
-        <!--Displays selected projects-->
-          <div class="projects-grid">
-
-            <a class="project-card" href="project.html">
-                <div class="project-art">
-                  <img
-                    src="assets/images/carousel-1.jpg"
-                    alt="Preview of the Memory, Interrupted image series"
-                  >
-                </div>
-              
-                <h3>Memory, Interrupted</h3>
-                <p class="project-type">Image Series</p>
-              </a>
-
-            <article class="project-card">
-                <div class="project-art" aria-hidden="true"></div>
-                <h3>Sigma Geochem</h3>
-                <p class="project-type"> Capstone Project for OreFoxAI</p>
-              </article>
-              
-              <article class="project-card">
-                <div class="project-art" aria-hidden="true"></div>
-                <h3> Who gets to speak?</h3>
-                <p class="project-type"> Interactive Tableu Dashboard</p>
-              </article>
-              
-              <article class="project-card">
-                <div class="project-art" aria-hidden="true"></div>
-                <h3>Concert Buddy</h3>
-                <p class="project-type"> Figma prototype for concept app</p>
-              </article>
-          </div>
-        </section>
-    </div>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about-inner">
-            <!--About me section-->
-            <div class="about-copy">
-                <h2 id="about-title">Hi! I'm <em>Kayla</em>... </h2>
-                <p>
-                    I work across design and IT, and I'm interested in making complex
-                    systems feel clear and approachable through thoughtful design.
-                </p>
-                <p>
-                    I'm completing a double degree in Information Technology (Information
-                    Systems) and Creative Industries (Interactive and Visual Communication
-                    Design) at Queensland University of Technology.
-                </p>
-            </div>
-            <div class="about-photo">
-                <img class="about-portrait" src="assets/images/kayla.JPG" alt="Portrait of Kayla Purcell">
-              
-                <div class="about-cta">
-                  <span>Let's connect!</span>
-                  <a class="about-cta-button"
-                     href="https://www.linkedin.com/in/kayla-purcell-76381436b/"
-                     target="_blank"
-                     rel="noopener noreferrer">+ Connect</a>
-                </div>
-              </div>
-        </div>
-        <!--Link to social media and contact-->
-        <section class="contact" id="contact" aria-labelledby="contact-title">
-            <div class="contact-copy">
-              <h2 id="contact-title">Like what you see?</h2>
-              <p class="eyebrow">Connect with me for more</p>
-            </div>
-          
-            <ul class="social-list">
-                <li>
-                  <a href="https://www.linkedin.com/in/kayla-purcell-76381436b/" target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
-                </li>
-              
-                <li>
-                  <a href="https://www.instagram.com/by.kaylapurcell/ " target="_blank" rel="noopener noreferrer">
-                    Instagram
-                  </a>
-                </li>
-              
-                <li>
-                  <a href="https://github.com/Kayla-p5 " target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </li>
-              </ul>
-          </section>
+    <!-- Intro -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="label">UX/UI · Front-end · Visual communication</p>
+      <h1 id="hero-title">Kayla <em>Purcell</em></h1>
+      <p class="hero-intro">
+        I design and build interfaces that make complex information clear and easy to use.
+      </p>
     </section>
 
-    <footer class="project-footer">
-        <span>Kayla Purcell © 2026</span>
-        <a href="#">Back to top ↑</a>
-      </footer>
+    <!-- Project stack
+         The first card in this list shows at the front of the stack.
+         Placeholder cards are articles (not links) until their pages exist. -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="visually-hidden">Selected work</h2>
+
+      <ul class="project-stack">
+
+        <li>
+          <article class="project-card is-placeholder">
+            <div class="card-top">
+              <h3>Sigma Geochem</h3>
+              <p class="label">UX/UI Lead · OreFox AI capstone</p>
+            </div>
+            <div class="project-art is-blue" aria-hidden="true"></div>
+            <div class="card-bottom">
+              <p class="label">Geochemical analysis platform</p>
+              <p class="label card-link">Case study coming soon</p>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <a class="project-card" href="project.html">
+            <div class="card-top">
+              <h3>Memory, Interrupted</h3>
+              <p class="label">Photographer · Image series</p>
+            </div>
+            <div class="project-art">
+              <img src="assets/images/carousel-1.jpg" alt="" loading="lazy">
+            </div>
+            <div class="card-bottom">
+              <p class="label">STRUNG OUT exhibition</p>
+              <p class="label card-link">View project →</p>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <article class="project-card is-placeholder">
+            <div class="card-top">
+              <h3>Who gets to speak?</h3>
+              <p class="label">Interactive Tableau dashboard</p>
+            </div>
+            <div class="project-art is-violet" aria-hidden="true"></div>
+            <div class="card-bottom">
+              <p class="label">Data visualisation</p>
+              <p class="label card-link">Coming soon</p>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="project-card is-placeholder">
+            <div class="card-top">
+              <h3>Concert Buddy</h3>
+              <p class="label">Figma prototype · Concept app</p>
+            </div>
+            <div class="project-art is-red" aria-hidden="true"></div>
+            <div class="card-bottom">
+              <p class="label">UX/UI</p>
+              <p class="label card-link">Coming soon</p>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-copy">
+        <p class="label">About</p>
+        <h2 id="about-title">Hi, I'm <em>Kayla</em></h2>
+
+        <p>
+          I work across design and IT. I'm interested in how something looks,
+          how it works, and how people understand and use it, and I enjoy
+          making complicated processes easier to follow.
+        </p>
+        <p>
+          I've graduated from Queensland University of Technology with a double
+          degree: a Bachelor of Information Technology (Information Systems) and a
+          Bachelor of Creative Industries (Interactive and Visual Communication Design).
+        </p>
+        <p>
+          I'm looking for opportunities to keep learning from people working across
+          design and technology.
+        </p>
+
+        <ul class="experience" aria-label="Experience">
+          <li><span>UX/UI Lead, Sigma Geochem</span><span>QUT capstone with OreFox AI</span></li>
+          <li><span>STEM and Coding Instructor</span><span>Junior Engineers</span></li>
+          <li><span>Club Assistant and Social Media Coordinator</span><span>Snap Fitness</span></li>
+        </ul>
+      </div>
+
+      <div class="about-photo">
+        <img class="about-portrait" src="assets/images/kayla.png" alt="Portrait of Kayla Purcell" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="label">Contact</p>
+      <h2 id="contact-title">Let's talk</h2>
+
+      <ul class="contact-links">
+        <!-- TODO: add your email, e.g.
+        <li><a class="button button-primary" href="mailto:you@example.com">Email me</a></li> -->
+        <li><a class="button button-primary" href="https://www.linkedin.com/in/kayla-purcell-76381436b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="button" href="https://github.com/Kayla-p5" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="button" href="https://www.instagram.com/by.kaylapurcell/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <span>Kayla Purcell © 2026</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
 </body>
 </html>
