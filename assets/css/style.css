@@ -312,6 +312,101 @@ section[id] {
 }
 
 
+/* Hero line: animated sentence under the name -------------------- */
+
+.hero-line {
+  margin: 28px auto 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Each part starts invisible and slightly low, then fades up.
+   --delay (set in the HTML) staggers them one after another. */
+.intro-chunk {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: chunk-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes chunk-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* "clear", with an underline that draws itself */
+.drawn-word {
+  position: relative;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.scribble {
+  position: absolute;
+  left: -6%;
+  bottom: -0.3em;
+  width: 112%;
+  height: 0.55em;
+  overflow: visible;
+}
+
+.scribble path {
+  fill: none;
+  stroke: url(#scribble-gradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  /* pathLength="1" in the HTML lets 1 mean "the whole line" */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 0.9s ease-out 1.4s forwards;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The rotating word. The box's width animates to fit each word
+   (script.js sets it). Words slide up into view and out the top. */
+.rotator {
+  position: relative;
+  height: 1.4em;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-align: left;
+  transition: width 0.76s cubic-bezier(0.34, 1.18, 0.5, 1);
+}
+
+.rot-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-weight: 600;
+  font-style: italic;
+  color: #fbd3e8; /* pale pink, so it stays readable over the star */
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.rot-word.is-active {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.8s cubic-bezier(0.34, 1.32, 0.5, 1), opacity 0.45s;
+}
+
+.rot-word.is-leaving {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: transform 0.68s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.38s;
+}
+
+
 /* 5. Project stack -------------------------------------------------
    The cards are a normal list in the HTML, so screen readers and
    keyboards go through them in order: Sigma Geochem first.
@@ -724,6 +819,15 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Show the hero line straight away, already underlined */
+  .intro-chunk,
+  .scribble path {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
   }
 
   *,

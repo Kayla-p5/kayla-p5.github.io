@@ -115,3 +115,41 @@ if (halftone && allowMotion) {
     start();
   });
 }
+
+
+/* Hero line: rotate the last word every 2.5 seconds.
+   The box around the words is resized to fit each one, so the
+   sentence doesn't jump. Reduced-motion users just see the first word. */
+
+const rotator = document.querySelector(".rotator");
+
+if (rotator) {
+  const words = Array.from(rotator.querySelectorAll(".rot-word"));
+  let current = 0;
+
+  function fitTo(word) {
+    rotator.style.width = word.offsetWidth + "px";
+  }
+
+  /* Wait for the fonts so the widths are measured correctly */
+  document.fonts.ready.then(() => {
+    fitTo(words[current]);
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || words.length < 2) return;
+
+    setInterval(() => {
+      const leaving = words[current];
+      current = (current + 1) % words.length;
+      const next = words[current];
+
+      leaving.classList.remove("is-active");
+      leaving.classList.add("is-leaving");
+      next.classList.add("is-active");
+      fitTo(next);
+
+      /* After it has slid out, reset the old word below, ready for next time */
+      setTimeout(() => leaving.classList.remove("is-leaving"), 700);
+    }, 2500);
+  });
+}
